@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧠 MIND-STEEL REGIMEN</title>
+    
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Mind-Steel%20Regimen%22%2C%22short_name%22%3A%22MindSteel%22%2C%22description%22%3A%2230-Day%20Concentration%20Protocol%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22000000%22%2C%22theme_color%22%3A%2200ff00%22%2C%22orientation%22%3A%22portrait%22%7D">
+    <meta name="theme-color" content="#00ff00">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    
+    <style>
+        :root {
+            --poison-green: #00ff00;
+            --toxic-bright: #00ff88;
+            --void-black: #000000;
+            --steel-gray: #111111;
+            --panel-dark: #1a1a1a;
+            --warning-red: #ff4444;
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Courier New', 'Monaco', monospace;
+            background: var(--void-black);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 15px;
+            line-height: 1.4;
+            -webkit-user-select: none;
+            user-select: none;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(0, 255, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(0, 255, 136, 0.03) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            border: 2px solid var(--poison-green);
+            border-radius: 10px;
+            background: var(--void-black);
+            box-shadow: 
+                0 0 25px rgba(0, 255, 0, 0.3),
+                inset 0 0 20px rgba(0, 255, 0, 0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--poison-green);
+        }
+
+        h1 {
+            color: var(--poison-green);
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-shadow: 
+                0 0 10px var(--poison-green),
+                0 0 20px rgba(0, 255, 0, 0.5);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .week-display {
+            color: var(--toxic-bright);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .stat-box {
+            background: rgba(0, 255, 0, 0.08);
+            border: 1px solid var(--poison-green);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--poison-green);
+            text-shadow: 0 0 8px var(--poison-green);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .days-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 25px;
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .days-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .days-container::-webkit-scrollbar-track {
+            background: rgba(0, 255, 0, 0.1);
+            border-radius: 3px;
+        }
+
+        .days-container::-webkit-scrollbar-thumb {
+            background: var(--poison-green);
+            border-radius: 3px;
+        }
+
+        .day-section {
+            background: var(--panel-dark);
+            border: 1px solid var(--poison-green);
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .day-section:hover {
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 255, 0, 0.3);
+        }
+
+        .day-title {
+            color: var(--toxic-bright);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .day-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--poison-green);
+            border-radius: 4px;
+            position: relative;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        .day-checkbox:checked {
+            background: var(--poison-green);
+            border-color: var(--poison-green);
+            box-shadow: 0 0 10px var(--poison-green);
+        }
+
+        .day-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: #000;
+            font-size: 12px;
+            font-weight: 900;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .task-category {
+            margin-bottom: 20px;
+        }
+
+        .category-title {
+            color: var(--poison-green);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 6px;
+            border-left: 3px solid var(--poison-green);
+            transition: all 0.3s ease;
+        }
+
+        .task-item:hover {
+            background: rgba(0, 255, 0, 0.1);
+        }
+
+        .task-checkbox {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--poison-green);
+            border-radius: 3px;
+            margin-right: 12px;
+            position: relative;
+            cursor: pointer;
+            background: transparent;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .task-checkbox:checked {
+            background: var(--poison-green);
+            border-color: var(--poison-green);
+            box-shadow: 0 0 8px var(--poison-green);
+        }
+
+        .task-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: #000;
+            font-size: 10px;
+            font-weight: 900;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            line-height: 1.4;
+        }
+
+        .task-checkbox:checked + .task-text {
+            text-decoration: line-through;
+            color: var(--toxic-bright);
+            opacity: 0.8;
+        }
+
+        .rules-section {
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid var(--warning-red);
+            border-radius: 8px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+
+        .rules-title {
+            color: var(--warning-red);
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .rule-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 4px;
+        }
+
+        .rule-icon {
+            color: var(--warning-red);
+            font-weight: 900;
+            margin-right: 10px;
+            font-size: 1rem;
+        }
+
+        .rule-text {
+            color: var(--text-primary);
+            font-size: 0.85rem;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        button {
+            padding: 16px;
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid var(--poison-green);
+            border-radius: 8px;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.8rem;
+        }
+
+        button:hover {
+            background: rgba(0, 255, 0, 0.2);
+            box-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+        }
+
+        .reset-btn {
+            background: rgba(255, 68, 68, 0.1);
+            border-color: var(--warning-red);
+        }
+
+        .toxic-particle {
+            position: absolute;
+            pointer-events: none;
+            background: var(--poison-green);
+            border-radius: 50%;
+            animation: toxicFloat 3s ease-out infinite;
+        }
+
+        @keyframes toxicFloat {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .day-section {
+                padding: 15px;
+            }
+            
+            .days-container {
+                max-height: 50vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧠 MIND-STEEL REGIMEN</h1>
+            <div class="subtitle">30-Day Concentration Protocol - Safe But Brutal</div>
+            <div class="week-display" id="current-week">30 DAYS OF FOCUS</div>
+        </header>
+
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-value" id="completed-days">0</div>
+                <div class="stat-label">Days Completed</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="current-streak">0</div>
+                <div class="stat-label">Current Streak</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="total-tasks">0</div>
+                <div class="stat-label">Tasks Done</div>
+            </div>
+        </div>
+
+        <div class="days-container" id="days-container">
+            <!-- All 30 days will be generated here -->
+        </div>
+
+        <div class="rules-section">
+            <div class="rules-title">RULES OF THE MIND-STEEL REGIMEN</div>
+            <div class="rule-item">
+                <div class="rule-icon">⚡</div>
+                <div class="rule-text">Miss a task → restart the day. No mercy.</div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-icon">⚡</div>
+                <div class="rule-text">Two rest days total allowed (Day 14 and 28)</div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-icon">⚡</div>
+                <div class="rule-text">No caffeine, no sugar before focus drills</div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-icon">⚡</div>
+                <div class="rule-text">Phone stays outside reach during Core Drills</div>
+            </div>
+            <div class="rule-item">
+                <div class="rule-icon">⚡</div>
+                <div class="rule-text">Every night: Write "Did I obey my focus?"</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="complete-btn">MARK DAY COMPLETE</button>
+            <button class="reset-btn" id="reset-btn">RESTART DAY</button>
+        </div>
+    </div>
+
+    <script>
+        // Exact ChatGPT Protocol Data
+        const concentrationProtocol = {
+            days: {
+                // WEEK 1
+                1: {
+                    warmup: "5 min no-movement stillness. Stare at one point, no fidgeting.",
+                    core: "10 min reading or watching one video without touching your phone.",
+                    cooldown: "3 min slow breathing, counting 1-100 with eyes closed."
+                },
+                2: {
+                    warmup: "10 min stillness + count your breaths (aim 100).",
+                    core: "15 min focused reading/writing. If you lose track, restart timer.",
+                    cooldown: "5 min walk without phone, no thoughts — just observe."
+                },
+                3: {
+                    warmup: "Cold water splash, then stand still for 3 min visualizing a single color.",
+                    core: "20 min single-task study. Timer visible. Restart on any distraction.",
+                    cooldown: "Journal 3 lines: 'When did my mind wander?'"
+                },
+                4: {
+                    warmup: "10 push-ups → sit silently 5 min eyes open.",
+                    core: "25 min reading aloud quietly (forces brain engagement).",
+                    cooldown: "5 min meditation, no counting — just observe breath."
+                },
+                5: {
+                    warmup: "5 min candle-stare (or wall dot). Don't blink too long.",
+                    core: "30 min focused task (study, art, coding).",
+                    cooldown: "10 min breathing + note what broke your focus."
+                },
+                6: {
+                    warmup: "Repeat candle-stare + whisper 'stay.'",
+                    core: "35 min study session. Write distractions list after.",
+                    cooldown: "10 min walk, slow and steady, eyes forward."
+                },
+                7: {
+                    warmup: "Full silence for 10 min after waking.",
+                    core: "40 min deep-focus study. Restart on any thought drift.",
+                    cooldown: "Reflect: 'What felt hardest today?' (write one line)."
+                },
+                // WEEK 2
+                8: {
+                    warmup: "5 min stillness + cold start.",
+                    core: "45 min study (no music, no phone).",
+                    cooldown: "10 min journaling about 1 concept you learned."
+                },
+                9: {
+                    warmup: "10 min 'sound watch': sit and count background sounds without reacting.",
+                    core: "50 min deep work.",
+                    cooldown: "10 min meditation (use 'focus' as mantra)."
+                },
+                10: {
+                    warmup: "Read a dense paragraph aloud slowly.",
+                    core: "55 min study.",
+                    cooldown: "5 min mirror stare: hold eye contact with yourself."
+                },
+                11: {
+                    warmup: "Breath control (inhale 4, hold 4, exhale 4) ×10 rounds.",
+                    core: "60 min study.",
+                    cooldown: "Write: 'What broke me today?' one line only."
+                },
+                12: {
+                    warmup: "5 min static wall-sit.",
+                    core: "65 min focused work.",
+                    cooldown: "10 min quiet walk in nature/no music."
+                },
+                13: {
+                    warmup: "5 min dot-stare.",
+                    core: "70 min study.",
+                    cooldown: "Record 1-min voice log about mental state."
+                },
+                14: {
+                    warmup: "Morning silence (no phone until 30 min after waking).",
+                    core: "75 min deep task.",
+                    cooldown: "Reflect: 'What would make me proud tomorrow?'"
+                },
+                // WEEK 3
+                15: {
+                    warmup: "Cold shower, then sit 5 min eyes open.",
+                    core: "80 min deep focus.",
+                    cooldown: "10 min eyes-closed breathing."
+                },
+                16: {
+                    warmup: "5 min breath count + 5 push-ups per lost count.",
+                    core: "85 min task.",
+                    cooldown: "Journal 3 distractions to kill tomorrow."
+                },
+                17: {
+                    warmup: "10 min static standing meditation.",
+                    core: "90 min task.",
+                    cooldown: "Write one gratitude line for your focus."
+                },
+                18: {
+                    warmup: "5 min fast squats + 5 min sit still.",
+                    core: "95 min task.",
+                    cooldown: "Quiet reflection — no screen 1 hr before bed."
+                },
+                19: {
+                    warmup: "10 min no-blink challenge (eye-focus).",
+                    core: "100 min task.",
+                    cooldown: "10 min visualizing tomorrow's win."
+                },
+                20: {
+                    warmup: "Full silence morning routine.",
+                    core: "105 min task.",
+                    cooldown: "10 min journaling about mental fatigue."
+                },
+                21: {
+                    warmup: "Eye tracking drill — follow moving object 5 min.",
+                    core: "110 min task.",
+                    cooldown: "5 min deep breathing + sleep early."
+                },
+                // WEEK 4
+                22: {
+                    warmup: "Candle focus 10 min.",
+                    core: "2 hr deep work.",
+                    cooldown: "10 min silent journaling."
+                },
+                23: {
+                    warmup: "Cold water + 5 min breath control.",
+                    core: "2 hr 10 min task.",
+                    cooldown: "10 min visualization of future self."
+                },
+                24: {
+                    warmup: "Walk slowly for 10 min noticing every step.",
+                    core: "2 hr 15 min study.",
+                    cooldown: "Reflect: 'How strong is my focus now?'"
+                },
+                25: {
+                    warmup: "10 min eyes-closed audio focus (listen to 1 sound only).",
+                    core: "2 hr 20 min task.",
+                    cooldown: "Gratitude log (3 lines)."
+                },
+                26: {
+                    warmup: "10 min meditation — count thoughts instead of breaths.",
+                    core: "2 hr 25 min task.",
+                    cooldown: "10 min quiet breathing."
+                },
+                27: {
+                    warmup: "10 min 'stare into darkness' eyes closed, no movement.",
+                    core: "2 hr 30 min task.",
+                    cooldown: "15 min journaling, no phone after."
+                },
+                28: {
+                    warmup: "15 min deep breathing before work.",
+                    core: "2 hr 40 min task.",
+                    cooldown: "Early sleep, no screen after sunset."
+                },
+                29: {
+                    warmup: "15 min silence.",
+                    core: "2 hr 45 min task.",
+                    cooldown: "Reflect on total growth (1 page write-up)."
+                },
+                30: {
+                    warmup: "No phone entire morning.",
+                    core: "3 hr focus session.",
+                    cooldown: "Record video/message to future self: 'I obeyed my mind.'"
+                }
+            }
+        };
+
+        let protocolState = {
+            currentDay: 1,
+            completedDays: {},
+            currentStreak: 0,
+            lastCompleted: null
+        };
+
+        // Initialize Protocol
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProtocolState();
+            generateAllDays();
+            updateStats();
+            setupEventListeners();
+        });
+
+        function loadProtocolState() {
+            const saved = localStorage.getItem('mindsteel_protocol_data');
+            if (saved) {
+                protocolState = JSON.parse(saved);
+            }
+        }
+
+        function saveProtocolState() {
+            localStorage.setItem('mindsteel_protocol_data', JSON.stringify(protocolState));
+        }
+
+        function generateAllDays() {
+            const container = document.getElementById('days-container');
+            container.innerHTML = '';
+
+            // Generate all 30 days
+            for (let day = 1; day <= 30; day++) {
+                const dayData = concentrationProtocol.days[day];
+                const isCompleted = protocolState.completedDays[day] && protocolState.completedDays[day].completed;
+                const isCurrentDay = day === protocolState.currentDay;
+
+                const daySection = document.createElement('div');
+                daySection.className = 'day-section';
+                if (isCurrentDay) {
+                    daySection.style.borderColor = 'var(--toxic-bright)';
+                    daySection.style.boxShadow = '0 0 20px rgba(0, 255, 136, 0.3)';
+                }
+
+                daySection.innerHTML = `
+                    <div class="day-header">
+                        <div class="day-title">DAY ${day}</div>
+                        <input type="checkbox" class="day-checkbox" ${isCompleted ? 'checked' : ''}>
+                    </div>
+                    
+                    <div class="task-category">
+                        <div class="category-title">Focus Warm-up</div>
+                        <div class="task-item">
+                            <input type="checkbox" class="task-checkbox" id="day-${day}-warmup">
+                            <div class="task-text">${dayData.warmup}</div>
+                        </div>
+                    </div>
+
+                    <div class="task-category">
+                        <div class="category-title">Core Drill</div>
+                        <div class="task-item">
+                            <input type="checkbox" class="task-checkbox" id="day-${day}-core">
+                            <div class="task-text">${dayData.core}</div>
+                        </div>
+                    </div>
+
+                    <div class="task-category">
+                        <div class="category-title">Cooldown Discipline</div>
+                        <div class="task-item">
+                            <input type="checkbox" class="task-checkbox" id="day-${day}-cooldown">
+                            <div class="task-text">${dayData.cooldown}</div>
+                        </div>
+                    </div>
+                `;
+
+                container.appendChild(daySection);
+
+                // Add event listeners
+                const dayCheckbox = daySection.querySelector('.day-checkbox');
+                dayCheckbox.addEventListener('change', function() {
+                    updateDayCompletion(day, this.checked);
+                });
+
+                const taskCheckboxes = daySection.querySelectorAll('.task-checkbox');
+                taskCheckboxes.forEach(checkbox => {
+                    checkbox.addEventListener('change', function() {
+                        checkDayCompletion(day);
+                    });
+                });
+
+                // Set initial checkbox states
+                const taskState = protocolState.completedDays[day] || {};
+                document.getElementById(`day-${day}-warmup`).checked = taskState.warmup || false;
+                document.getElementById(`day-${day}-core`).checked = taskState.core || false;
+                document.getElementById(`day-${day}-cooldown`).checked = taskState.cooldown || false;
+            }
+        }
+
+        function checkDayCompletion(day) {
+            const warmupDone = document.getElementById(`day-${day}-warmup`).checked;
+            const coreDone = document.getElementById(`day-${day}-core`).checked;
+            const cooldownDone = document.getElementById(`day-${day}-cooldown`).checked;
+
+            const allTasksDone = warmupDone && coreDone && cooldownDone;
+
+            if (allTasksDone) {
+                updateDayCompletion(day, true);
+                createToxicParticles();
+            }
+        }
+
+        function updateDayCompletion(day, completed) {
+            if (!protocolState.completedDays[day]) {
+                protocolState.completedDays[day] = {};
+            }
+
+            protocolState.completedDays[day].completed = completed;
+            protocolState.completedDays[day].warmup = document.getElementById(`day-${day}-warmup`).checked;
+            protocolState.completedDays[day].core = document.getElementById(`day-${day}-core`).checked;
+            protocolState.completedDays[day].cooldown = document.getElementById(`day-${day}-cooldown`).checked;
+
+            if (completed && day === protocolState.currentDay) {
+                protocolState.currentDay++;
+                if (protocolState.currentDay > 30) {
+                    alert('🎉 PROTOCOL COMPLETE! 🎉\n\nYou have mastered the 30-Day Mind-Steel Regimen.\nYour concentration is now unbreakable.');
+                }
+            }
+
+            saveProtocolState();
+            updateStats();
+            generateAllDays();
+        }
+
+        function updateStats() {
+            const completedCount = Object.values(protocolState.completedDays).filter(day => day.completed).length;
+            
+            // Calculate streak
+            let streak = 0;
+            for (let day = 1; day <= 30; day++) {
+                if (protocolState.completedDays[day] && protocolState.completedDays[day].completed) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+
+            // Calculate total tasks
+            let totalTasks = 0;
+            Object.values(protocolState.completedDays).forEach(day => {
+                if (day.warmup) totalTasks++;
+                if (day.core) totalTasks++;
+                if (day.cooldown) totalTasks++;
+            });
+
+            document.getElementById('completed-days').textContent = completedCount;
+            document.getElementById('current-streak').textContent = streak;
+            document.getElementById('total-tasks').textContent = totalTasks;
+        }
+
+        function setupEventListeners() {
+            document.getElementById('complete-btn').addEventListener('click', function() {
+                const currentDay = protocolState.currentDay;
+                if (currentDay <= 30) {
+                    document.getElementById(`day-${currentDay}-warmup`).checked = true;
+                    document.getElementById(`day-${currentDay}-core`).checked = true;
+                    document.getElementById(`day-${currentDay}-cooldown`).checked = true;
+                    checkDayCompletion(currentDay);
+                }
+            });
+
+            document.getElementById('reset-btn').addEventListener('click', function() {
+                if (confirm('Restart current day? All progress for today will be lost.')) {
+                    const currentDay = protocolState.currentDay;
+                    if (protocolState.completedDays[currentDay]) {
+                        delete protocolState.completedDays[currentDay];
+                    }
+                    saveProtocolState();
+                    generateAllDays();
+                    updateStats();
+                }
+            });
+        }
+
+        function createToxicParticles() {
+            const container = document.querySelector('.container');
+            for (let i = 0; i < 8; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'toxic-particle';
+                particle.style.width = Math.random() * 4 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                container.appendChild(particle);
+                
+                setTimeout(() => particle.remove(), 3000);
+            }
+        }
+
+        // Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').catch(console.error);
+        }
+    </script>
+</body>
+</html>

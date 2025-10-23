@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🧠 MIND-STEEL REGIMEN</title>
+    <title>🧠 MIND-STEEL REGIMEN - 30-Day Concentration</title>
     
     <!-- PWA Configuration -->
     <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Mind-Steel%20Regimen%22%2C%22short_name%22%3A%22MindSteel%22%2C%22description%22%3A%2230-Day%20Concentration%20Protocol%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22000000%22%2C%22theme_color%22%3A%2200ff00%22%2C%22orientation%22%3A%22portrait%22%7D">
@@ -121,92 +121,122 @@
         .days-container {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 15px;
             margin-bottom: 25px;
-            max-height: 60vh;
-            overflow-y: auto;
-            padding-right: 10px;
         }
 
-        .days-container::-webkit-scrollbar {
-            width: 6px;
+        .day {
+            background: linear-gradient(135deg, var(--panel-dark), #0f0f0f);
+            border: 2px solid var(--poison-green);
+            border-radius: 12px;
+            padding: 15px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+            overflow: hidden;
         }
 
-        .days-container::-webkit-scrollbar-track {
-            background: rgba(0, 255, 0, 0.1);
-            border-radius: 3px;
+        .day::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--poison-green), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
         }
 
-        .days-container::-webkit-scrollbar-thumb {
-            background: var(--poison-green);
-            border-radius: 3px;
+        .day:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 8px 20px rgba(0, 255, 0, 0.3),
+                0 0 25px rgba(0, 255, 136, 0.2);
         }
 
-        .day-section {
-            background: var(--panel-dark);
-            border: 1px solid var(--poison-green);
-            border-radius: 10px;
-            padding: 20px;
-            transition: all 0.3s ease;
-        }
-
-        .day-section:hover {
-            box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+        .day:hover::before {
+            opacity: 1;
         }
 
         .day-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
             border-bottom: 1px solid rgba(0, 255, 0, 0.3);
         }
 
         .day-title {
             color: var(--toxic-bright);
-            font-size: 1.3rem;
+            font-size: 1.1rem;
             font-weight: 700;
         }
 
-        .day-checkbox {
-            appearance: none;
-            -webkit-appearance: none;
-            width: 22px;
-            height: 22px;
-            border: 2px solid var(--poison-green);
-            border-radius: 4px;
-            position: relative;
-            cursor: pointer;
-            background: transparent;
-        }
-
-        .day-checkbox:checked {
-            background: var(--poison-green);
-            border-color: var(--poison-green);
-            box-shadow: 0 0 10px var(--poison-green);
-        }
-
-        .day-checkbox:checked::after {
-            content: '✓';
-            position: absolute;
-            color: #000;
-            font-size: 12px;
+        .day-rank {
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
             font-weight: 900;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .rank-f {
+            background: linear-gradient(135deg, #330000, #110000);
+            color: #ff0000;
+            box-shadow: 0 0 8px rgba(255, 0, 0, 0.5);
+        }
+
+        .rank-c {
+            background: linear-gradient(135deg, #663300, #331100);
+            color: #ff5500;
+            box-shadow: 0 0 8px rgba(255, 85, 0, 0.5);
+        }
+
+        .rank-b {
+            background: linear-gradient(135deg, #666600, #333300);
+            color: #ffff00;
+            box-shadow: 0 0 8px rgba(255, 255, 0, 0.5);
+        }
+
+        .rank-a {
+            background: linear-gradient(135deg, #336600, #113300);
+            color: #88ff00;
+            box-shadow: 0 0 8px rgba(136, 255, 0, 0.5);
+        }
+
+        .rank-aplus {
+            background: linear-gradient(135deg, #006600, #003300);
+            color: var(--poison-green);
+            box-shadow: 0 0 12px rgba(0, 255, 0, 0.7);
+            animation: rankGlow 2s infinite alternate;
+        }
+
+        .rank-s {
+            background: linear-gradient(135deg, #0066cc, #003366);
+            color: #00ffff;
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+            animation: rankGlow 1s infinite alternate;
+        }
+
+        @keyframes rankGlow {
+            0% { box-shadow: 0 0 8px rgba(0, 255, 0, 0.5); }
+            100% { box-shadow: 0 0 15px rgba(0, 255, 0, 0.9), 0 0 25px rgba(0, 255, 0, 0.5); }
         }
 
         .task-category {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .category-title {
             color: var(--poison-green);
             font-size: 0.9rem;
             font-weight: 700;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
@@ -214,12 +244,13 @@
         .task-item {
             display: flex;
             align-items: flex-start;
-            margin-bottom: 12px;
-            padding: 12px;
+            margin-bottom: 10px;
+            padding: 10px;
             background: rgba(0, 0, 0, 0.4);
             border-radius: 6px;
             border-left: 3px solid var(--poison-green);
             transition: all 0.3s ease;
+            min-height: 50px;
         }
 
         .task-item:hover {
@@ -260,7 +291,7 @@
 
         .task-text {
             flex: 1;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: var(--text-primary);
             line-height: 1.4;
         }
@@ -376,12 +407,8 @@
                 grid-template-columns: 1fr;
             }
             
-            .day-section {
-                padding: 15px;
-            }
-            
-            .days-container {
-                max-height: 50vh;
+            .day {
+                padding: 12px;
             }
         }
     </style>
@@ -623,6 +650,17 @@
             const saved = localStorage.getItem('mindsteel_protocol_data');
             if (saved) {
                 protocolState = JSON.parse(saved);
+            } else {
+                // Reset all days to uncompleted
+                for (let day = 1; day <= 30; day++) {
+                    protocolState.completedDays[day] = {
+                        warmup: false,
+                        core: false,
+                        cooldown: false,
+                        completed: false
+                    };
+                }
+                saveProtocolState();
             }
         }
 
@@ -637,26 +675,42 @@
             // Generate all 30 days
             for (let day = 1; day <= 30; day++) {
                 const dayData = concentrationProtocol.days[day];
-                const isCompleted = protocolState.completedDays[day] && protocolState.completedDays[day].completed;
+                const taskState = protocolState.completedDays[day] || {
+                    warmup: false,
+                    core: false,
+                    cooldown: false,
+                    completed: false
+                };
+                
                 const isCurrentDay = day === protocolState.currentDay;
 
-                const daySection = document.createElement('div');
-                daySection.className = 'day-section';
+                const dayElement = document.createElement('div');
+                dayElement.className = 'day';
+                dayElement.id = `day-${day}`;
+                
                 if (isCurrentDay) {
-                    daySection.style.borderColor = 'var(--toxic-bright)';
-                    daySection.style.boxShadow = '0 0 20px rgba(0, 255, 136, 0.3)';
+                    dayElement.style.borderColor = 'var(--toxic-bright)';
+                    dayElement.style.boxShadow = '0 0 20px rgba(0, 255, 136, 0.3)';
                 }
 
-                daySection.innerHTML = `
+                const completedTasks = [
+                    taskState.warmup,
+                    taskState.core,
+                    taskState.cooldown
+                ].filter(Boolean).length;
+                
+                const rank = calculateRank(completedTasks);
+                
+                dayElement.innerHTML = `
                     <div class="day-header">
                         <div class="day-title">DAY ${day}</div>
-                        <input type="checkbox" class="day-checkbox" ${isCompleted ? 'checked' : ''}>
+                        <div class="day-rank ${getRankClass(rank)}">${rank}</div>
                     </div>
                     
                     <div class="task-category">
                         <div class="category-title">Focus Warm-up</div>
                         <div class="task-item">
-                            <input type="checkbox" class="task-checkbox" id="day-${day}-warmup">
+                            <input type="checkbox" class="task-checkbox" id="day-${day}-warmup" ${taskState.warmup ? 'checked' : ''}>
                             <div class="task-text">${dayData.warmup}</div>
                         </div>
                     </div>
@@ -664,7 +718,7 @@
                     <div class="task-category">
                         <div class="category-title">Core Drill</div>
                         <div class="task-item">
-                            <input type="checkbox" class="task-checkbox" id="day-${day}-core">
+                            <input type="checkbox" class="task-checkbox" id="day-${day}-core" ${taskState.core ? 'checked' : ''}>
                             <div class="task-text">${dayData.core}</div>
                         </div>
                     </div>
@@ -672,32 +726,41 @@
                     <div class="task-category">
                         <div class="category-title">Cooldown Discipline</div>
                         <div class="task-item">
-                            <input type="checkbox" class="task-checkbox" id="day-${day}-cooldown">
+                            <input type="checkbox" class="task-checkbox" id="day-${day}-cooldown" ${taskState.cooldown ? 'checked' : ''}>
                             <div class="task-text">${dayData.cooldown}</div>
                         </div>
                     </div>
                 `;
 
-                container.appendChild(daySection);
+                container.appendChild(dayElement);
 
                 // Add event listeners
-                const dayCheckbox = daySection.querySelector('.day-checkbox');
-                dayCheckbox.addEventListener('change', function() {
-                    updateDayCompletion(day, this.checked);
-                });
-
-                const taskCheckboxes = daySection.querySelectorAll('.task-checkbox');
+                const taskCheckboxes = dayElement.querySelectorAll('.task-checkbox');
                 taskCheckboxes.forEach(checkbox => {
                     checkbox.addEventListener('change', function() {
                         checkDayCompletion(day);
                     });
                 });
+            }
+        }
 
-                // Set initial checkbox states
-                const taskState = protocolState.completedDays[day] || {};
-                document.getElementById(`day-${day}-warmup`).checked = taskState.warmup || false;
-                document.getElementById(`day-${day}-core`).checked = taskState.core || false;
-                document.getElementById(`day-${day}-cooldown`).checked = taskState.cooldown || false;
+        function calculateRank(completedTasks) {
+            switch(completedTasks) {
+                case 0: return 'F';
+                case 1: return 'C';
+                case 2: return 'B';
+                case 3: return 'A';
+                default: return 'F';
+            }
+        }
+
+        function getRankClass(rank) {
+            switch(rank) {
+                case 'F': return 'rank-f';
+                case 'C': return 'rank-c';
+                case 'B': return 'rank-b';
+                case 'A': return 'rank-a';
+                default: return 'rank-f';
             }
         }
 
@@ -706,38 +769,45 @@
             const coreDone = document.getElementById(`day-${day}-core`).checked;
             const cooldownDone = document.getElementById(`day-${day}-cooldown`).checked;
 
-            const allTasksDone = warmupDone && coreDone && cooldownDone;
+            // Update protocol state
+            protocolState.completedDays[day] = {
+                warmup: warmupDone,
+                core: coreDone,
+                cooldown: cooldownDone,
+                completed: warmupDone && coreDone && cooldownDone
+            };
 
-            if (allTasksDone) {
-                updateDayCompletion(day, true);
-                createToxicParticles();
-            }
-        }
+            // Update rank display
+            const completedTasks = [warmupDone, coreDone, cooldownDone].filter(Boolean).length;
+            const rank = calculateRank(completedTasks);
+            updateDayRank(day, rank);
 
-        function updateDayCompletion(day, completed) {
-            if (!protocolState.completedDays[day]) {
-                protocolState.completedDays[day] = {};
-            }
-
-            protocolState.completedDays[day].completed = completed;
-            protocolState.completedDays[day].warmup = document.getElementById(`day-${day}-warmup`).checked;
-            protocolState.completedDays[day].core = document.getElementById(`day-${day}-core`).checked;
-            protocolState.completedDays[day].cooldown = document.getElementById(`day-${day}-cooldown`).checked;
-
-            if (completed && day === protocolState.currentDay) {
-                protocolState.currentDay++;
-                if (protocolState.currentDay > 30) {
-                    alert('🎉 PROTOCOL COMPLETE! 🎉\n\nYou have mastered the 30-Day Mind-Steel Regimen.\nYour concentration is now unbreakable.');
+            // Check if all tasks are completed
+            if (warmupDone && coreDone && cooldownDone) {
+                if (day === protocolState.currentDay) {
+                    protocolState.currentDay++;
+                    if (protocolState.currentDay > 30) {
+                        alert('🎉 PROTOCOL COMPLETE! 🎉\n\nYou have mastered the 30-Day Mind-Steel Regimen.\nYour concentration is now unbreakable.');
+                    }
                 }
+                createToxicParticles();
             }
 
             saveProtocolState();
             updateStats();
-            generateAllDays();
+        }
+
+        function updateDayRank(day, rank) {
+            const rankElement = document.querySelector(`#day-${day} .day-rank`);
+            if (rankElement) {
+                rankElement.textContent = rank;
+                rankElement.className = `day-rank ${getRankClass(rank)}`;
+            }
         }
 
         function updateStats() {
-            const completedCount = Object.values(protocolState.completedDays).filter(day => day.completed).length;
+            const completedCount = Object.values(protocolState.completedDays)
+                .filter(day => day.completed).length;
             
             // Calculate streak
             let streak = 0;
@@ -776,9 +846,12 @@
             document.getElementById('reset-btn').addEventListener('click', function() {
                 if (confirm('Restart current day? All progress for today will be lost.')) {
                     const currentDay = protocolState.currentDay;
-                    if (protocolState.completedDays[currentDay]) {
-                        delete protocolState.completedDays[currentDay];
-                    }
+                    protocolState.completedDays[currentDay] = {
+                        warmup: false,
+                        core: false,
+                        cooldown: false,
+                        completed: false
+                    };
                     saveProtocolState();
                     generateAllDays();
                     updateStats();
